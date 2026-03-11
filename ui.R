@@ -143,6 +143,18 @@ ui <- navbarPage("Alt-Text Generator",
         font-family: Arial;
       }
 
+      .navbar-default {
+       background-color: #1e1e1e;
+      }
+
+      .navbar-default .navbar-brand {
+       color: white;
+      }
+
+      .control-panel hr {
+       display: none;
+      }
+
       .main-chat-panel {
        height: 80%;
       }
@@ -185,6 +197,7 @@ ui <- navbarPage("Alt-Text Generator",
 
     .btn-default {
     background-color: #d9d9d8 !important;
+    border-color: transparant;
     }
 
     #send_request {
@@ -244,6 +257,19 @@ ui <- navbarPage("Alt-Text Generator",
 
    pre {
      max-height: 42vh;
+   }
+
+  .btn btn-default {
+    background-color: #616161 !important;
+    color: white;
+    border-color: transparent;
+   }
+
+
+   .modal-content {
+   background-color: #303030;
+   color: white;
+
    }
 
 
