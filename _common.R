@@ -2,6 +2,8 @@ library(tidyverse)
 library(BrailleR)
 library(ellmer)
 library(usethis)
+library(ggplot2)
+library(shiny)
 
 
 
@@ -22,6 +24,9 @@ client_responses <- function(body_list){
                 max_tokens = body_list$max_token
     )
   )
+
+
+    executable_code <- TRUE # flag to check if the input code is executable
 
     if (nzchar(body_list$input_code)) {
 
@@ -47,7 +52,7 @@ client_responses <- function(body_list){
         }
       },
       error = function(e){
-        showModel(modelDialog(
+        showModal(modalDialog(
           title = "Request failed",
           paste("Error:", e$message),
           easyClose = TRUE
@@ -59,6 +64,7 @@ client_responses <- function(body_list){
     # In case BrailleR throws an error
     if(inherits(client_input, "error") || !nzchar(client_input)){
       client_input <- paste0("Interpret this code and use the interpreation to generate alt-text", body_list$input_code)
+      executable_code <<- FALSE
       }
 
     } else {
@@ -75,7 +81,6 @@ client_responses <- function(body_list){
   }
 
   inFile <- body_list[["input_image"]]
-
 
   if (!is.null(inFile)) {
     client_input <- paste0("BrailleR input: ", client_input, collapse = "")

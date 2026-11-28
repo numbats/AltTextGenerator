@@ -94,7 +94,7 @@ p <- ggplot(df, aes(x, y = 1, fill = fill)) + geom_tile() +
 legend <- get_legend(p)
 
 ex7 <- plot_grid(ggdraw() +  draw_image("files/1AKO-cropped.png"),
-         legend, ncol = 1, rel_heights = c(16, 4)) # nolint # nolint
+         legend, ncol = 1, rel_heights = c(16, 4))
 
 client_responses(VI(ex7), "files/ex7.png")
 
