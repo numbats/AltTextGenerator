@@ -27,7 +27,7 @@ ui <- navbarPage(
         position: absolute;
         top: 0;                  
         left: 100%;             
-        margin-left: 40px;      
+        margin-left: 20px;      
         width: 280px;
         z-index: 10;
         transition: opacity 0.15s;
@@ -166,17 +166,9 @@ ui <- navbarPage(
         font-family: Arial;
       }
 
-      .navbar-default {
-       background-color: #1e1e1e;
-      }
-
-      .navbar-default .navbar-brand {
-       color: white;
-      }
-
-      .control-panel hr {
-       display: none;
-      }
+      .navbar {
+       display: None;
+      }  
 
       .main-chat-panel {
        height: 80%;
@@ -525,6 +517,7 @@ ui <- navbarPage(
     ),
     column(
       width = 9,
+      h3("Alt-Text Generator"),
       fluidRow(
         div(
           class = "main-chat-panel",
