@@ -74,6 +74,10 @@ ui <- navbarPage(
         font-size = 1.2rem;
         }
 
+        .shiny-spinner-placeholder {
+        min-height: 76vh;
+        }
+
         #system_description {
         color: grey;
         }
@@ -344,6 +348,7 @@ ui <- navbarPage(
                     "modelselection",
                     NULL,
                     choices = list(
+                      "gpt-5.1" = "gpt-5.1",
                       "gpt-4.1" = "gpt-4.1",
                       "gpt-4.1-mini" = "gpt-4.1-mini",
                       "gpt-4.1-nano" = "gpt-4.1-nano"
