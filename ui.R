@@ -4,6 +4,7 @@ ui <- navbarPage(
   tags$style(HTML(
     "
         #spinner { display: none; margin: 10px auto; }
+        .sidebar-toggle, .sidebar-close, #sidebar_backdrop { display: none; } /* Hidden on desktop mode*/
 
         html, body {
         margin: 0;
@@ -293,6 +294,61 @@ ui <- navbarPage(
    }
 
 
+  /* Mobile View*/
+  @media (max-width: 767px) {
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 85vw;
+      max-width: 360px;
+      height: 100%;
+      overflow-y: auto;
+      background-color: #1e1e1e;
+      z-index: 1050;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      box-shadow: 2px 0 12px rgba(0,0,0,0.5);
+    }
+    body.sidebar-open #sidebar { transform: translateX(0); }
+
+    #sidebar_backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1040;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    body.sidebar-open #sidebar_backdrop { opacity: 1; pointer-events: auto; }
+    body.sidebar-open { overflow: hidden; }  
+
+
+    .sidebar-toggle { display: inline-block; }
+    .sidebar-close {
+      display: block;
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: #e0e0e0;
+      font-size: 2.4rem;
+      line-height: 1;
+    }
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 1rem;
+    }
+
+    #settings_panel {
+      min-width: 0 !important;
+      width: min(300px, calc(85vw - 40px));
+    }
+  }
+
+
   "
   )),
   tags$head(
@@ -304,13 +360,32 @@ ui <- navbarPage(
     tags$script(
       src = "https://webr.r-wasm.org/latest/webr.mjs",
       type = "module"
-    )
+    ),
+    tags$script(HTML(
+      "
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('#sidebar_toggle')) {
+        document.body.classList.add('sidebar-open');
+      } else if (e.target.closest('#sidebar_close, #sidebar_backdrop')) {
+        document.body.classList.remove('sidebar-open');
+      }
+    });
+  "
+    ))
   ),
   fluidRow(
+    tags$div(id = "sidebar_backdrop"),
     column(
       width = 3,
+      id = "sidebar",
       div(
         class = "control-panel",
+        tags$button(
+          id = "sidebar_close",
+          class = "sidebar-close",
+          `aria-label` = "Close settings",
+          HTML("&times;")
+        ),
         tags$hr(style = "margin-top: 10px; margin-bottom: 20px;"),
         fluidRow(
           tags$div(
@@ -523,19 +598,30 @@ ui <- navbarPage(
     ),
     column(
       width = 9,
-      h3("Alt-Text Generator"),
+      div(
+        class = "chat-header",
+        tags$button(
+          id = "sidebar_toggle",
+          class = "btn btn-default sidebar-toggle",
+          `aria-label` = "Open settings",
+          icon("bars")
+        ),
+        h3("Alt-Text Generator")
+      ),
       fluidRow(
         div(
           class = "main-chat-panel",
           #h3("Alt-Text Generator"),
           withSpinner(uiOutput("chat_history")),
           div(id = "spinner", class = "spinner-border", role = "status"),
-          tags$hr(),
+          tags$hr()
         )
       ),
-      fluidRow(
-        column(
-          11,
+      tags$div(
+        class = "chat-input-row",
+        style = "display: flex; align-items: flex-end; gap: 8px;",
+        tags$div(
+          style = "flex: 1; min-width: 0;",
           textAreaInput(
             "user_message",
             label = NULL,
@@ -543,14 +629,12 @@ ui <- navbarPage(
             width = "100%"
           )
         ),
-        column(
-          1,
-          actionButton(
-            "send_request",
-            label = NULL,
-            icon = icon("paper-plane"),
-            class = "button"
-          )
+        actionButton(
+          "send_request",
+          label = NULL,
+          icon = icon("paper-plane"),
+          class = "button",
+          style = "margin-bottom: 15px;"
         )
       )
     )
