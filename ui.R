@@ -195,6 +195,7 @@ ui <- navbarPage(
     .form-control {
     background-color:  #7575751f !important;
     border: 1px solid #9b9898bd;
+    color: white;
     }
 
     .selectize-input.full {
